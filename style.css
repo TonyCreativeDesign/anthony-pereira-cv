@@ -565,7 +565,7 @@ ul, ol { list-style: none; }
 :root[data-territory="atelier"] .hero-photo-frame {
   box-shadow: 0 22px 60px -22px rgba(0,0,0,0.9), inset 0 0 0 4px rgba(0,0,0,0.42);
 }
-.hero-photo-frame img { width: 100%; height: 100%; object-fit: cover; filter: contrast(1.04) saturate(1.05); }
+.hero-photo-frame img { width: 100%; height: 100%; object-fit: cover; display:block; }
 
 /* STUDIO LOCKUP — only surfaces inside Direction créative */
 .hero-studio { display: none; }
@@ -1940,7 +1940,6 @@ body.is-switching .stage { pointer-events: none; }
 .hero-name-line--2 .hero-name-word::after {
   content:""; display:inline-block; width:.082em;height:.082em;background:var(--accent-3);margin-left:.06em;
 }
-:root[data-territory="direction-creative"] .hero-photo-frame img {filter:grayscale(1) contrast(1.09)}
 :root[data-territory="direction-creative"] .hero-photo-frame {border-color:#ed322d}
 :root[data-territory="ia-formation"] .hero-name-word {font-family:Space,DM,sans-serif;font-style:normal;text-transform:none;font-weight:700}
 :root:is([data-territory="atelier"],[data-territory="business"]) .hero-name-line--1 .hero-name-word {font-family:Bodoni,Georgia,serif;font-weight:400;text-transform:none}
@@ -1974,4 +1973,78 @@ body.is-switching .stage { pointer-events: none; }
   .identity-mark {display:none}
   .topbar-inner {gap:6px}
   .pdf-link {padding:7px}
+}
+
+/* Le fond suit le territoire. Les trois canaux de couleur du visage sont conservés. */
+:root[data-territory="direction-creative"] { --studio:#cf302a; --shade:#250d12; }
+:root[data-territory="ia-formation"]       { --studio:#348572; --shade:#051e1b; }
+:root[data-territory="business"]           { --studio:#e38a76; --shade:#501835; }
+:root[data-territory="atelier"]            { --studio:#ffe3ab; --shade:#b15a34; }
+:root[data-territory="collaborations"]     { --studio:#8588f1; --shade:#22244d; }
+.hero-photo-frame {
+  background-color:var(--studio);
+  background-image:radial-gradient(ellipse at 42% 42%,transparent 10%,var(--shade) 84%);
+  transition:border-color var(--t-theme),box-shadow var(--t-theme),background-color var(--t-theme);
+}
+
+/* Cadrages du portfolio. Les légendes et les liens appartiennent aux fiches. */
+.work-art {
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  isolation:isolate; overflow:hidden; background:radial-gradient(ellipse at 33% 24%,#552122,#121113 80%);
+  transition:transform .68s var(--ease-out);
+}
+.work-art b {
+  position:absolute; font:600 2.4rem/1 Oswald,sans-serif;
+  letter-spacing:-.03em; color:#fff9ef;
+}
+.work-art img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+a:is(.pcard,.cfeat):is(:hover,:focus-visible) .work-art,.feature:hover .work-art {transform:scale(1.045)}
+.work-status {display:inline-flex;align-items:center;gap:6px;min-height:32px;font:500 .8rem/1.35 var(--font-mono);color:var(--ink-2);border-bottom:1px solid var(--ink-rule)}
+.work-status span,.work-status:hover {color:var(--accent-1)}
+.pcard--static .pcard-foot {flex-wrap:wrap}
+:root[data-territory="direction-creative"] .pgrid--clients .pcard-visual {height:clamp(116px,10vw,148px)}
+.pgrid--minor .pcard-visual {border-style:solid;height:112px}
+.art-moodbase {background:linear-gradient(130deg,#c8af94 0%,#ebe3d5 42%,#9f957f)}
+.art-moodbase b {color:#352c26}
+.art-moodbase img {inset:7%;width:86%;height:86%;object-position:top left;border-radius:4px;box-shadow:0 12px 27px #211a1455;transform:rotate(-4deg);background:#eee8df}
+.art-tcd {background:radial-gradient(ellipse at 68% 28%,#852e22,#120f10 64%)}
+.art-tcd b {z-index:1;left:8%;bottom:14%;font-size:clamp(2rem,4vw,4rem);text-shadow:0 2px 24px #100c0c}
+.art-tcd b:after {content:".";color:#ed312d}
+.art-graphikly {background:linear-gradient(118deg,#781522,#ed3d3a)}
+.art-iacd {background-color:#0c2420;background-image:radial-gradient(#dab97840 .8px,transparent 1px),radial-gradient(ellipse,#1c463d,#081713);background-size:12px 12px,cover}
+.art-iacd b {color:#e6be7c}
+.art-iacd:has(img) b,.art-alma:has(img) b,.art-mlmassage:has(img) b,.art-tmelec:has(img) b {display:none}
+.art-iacd img {object-fit:contain;inset:15%;width:70%;height:70%}
+.art-atelier {background:linear-gradient(125deg,#b9713b,#ecbc75)}
+.art-atelier img {object-position:50% 45%}
+.art-alma {background:#f5f2eb}
+.art-alma b {color:#151514}
+.art-alma img {object-fit:contain}
+.art-mlmassage {background:#75897b}
+.art-tmelec {background:linear-gradient(140deg,#1d3155,#11223b)}
+.work-art:is(.art-mlmassage,.art-tmelec) img {position:relative;inset:auto;min-width:0;flex:1}
+.work-art:is(.art-mlmassage,.art-tmelec) img:first-of-type:not(:only-of-type) {flex:0 0 42%;object-fit:cover}
+.art-tmelec img:last-of-type {object-position:top center}
+.work-art:is(.art-mlmassage,.art-tmelec) img:only-of-type {object-fit:contain}
+/* Planche de quatre illustrations. Le carré reste centré, y compris sur mobile. */
+:is(.art-studio341,.art-polybats,.art-emna,.art-superofficiel)::before {
+  content:""; position:absolute; width:102%; aspect-ratio:1;
+  background-image:url(assets/cv/illustrations.webp); background-size:200% 200%;
+}
+.art-studio341::before {background-position:left top}
+.art-polybats::before {background-position:right top}
+.art-emna::before {background-position:left bottom}
+.art-superofficiel::before {background-position:right bottom}
+.art-chroma {background:#191524}
+.art-chroma i {flex:1;height:180%;background:var(--swatch);transform:skewX(-19deg);margin-right:-1px}
+.art-chroma i:first-child {margin-left:-52px}
+.art-chroma i:last-child {margin-right:-52px}
+.art-moodpilot {background:#c9c4b8}
+.art-moodpilot i {width:18%;max-width:65px;height:76%;border:4px solid #fffaf0;border-bottom-width:13px;background:var(--swatch);transform:rotate(-10deg);margin:0 -1.5%;box-shadow:0 6px 12px #291e1438}
+.art-moodpilot i:nth-child(even) {transform:translateY(4px) rotate(7deg)}
+.art-vnlab {background:radial-gradient(ellipse at 35% 110%,#41437c,transparent 60%),#090a12}
+.art-vnlab:after {content:"";position:absolute;width:136%;height:270%;background:repeating-radial-gradient(ellipse at 55% 40%,transparent 0 6px,#b7b6fc 7px,transparent 8px 11px);transform:skewX(-40deg) scaleY(.65) rotate(-23deg)}
+@media(prefers-reduced-motion:reduce) {
+  .work-art,.hero-photo-frame {transition:none}
+  a:is(.pcard,.cfeat):is(:hover,:focus-visible) .work-art,.feature:hover .work-art {transform:none}
 }

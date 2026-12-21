@@ -32,8 +32,8 @@
       "glyph": "MB"
     },
     "mlmassage": {
-      "name": "Institut de bien-être",
-      "url": null,
+      "name": "ML Massage",
+      "url": "https://www.mlmassage.fr/",
       "context": "Projet client",
       "kicker": "IDENTITÉ ET SITE DE RÉSERVATION",
       "desc": "J’ai dessiné une silhouette dans le feuillage, puis décliné le signe sur les supports du salon. Sur le site, j’ai séparé les parcours pour réserver un soin ou l’offrir.",
@@ -57,7 +57,7 @@
         "Intégration"
       ],
       "mark": "wave",
-      "glyph": "01"
+      "glyph": "ML"
     },
     "tcd": {
       "name": "Tony Creative Design",
@@ -85,7 +85,7 @@
         "Webdesign"
       ],
       "mark": "hex",
-      "glyph": "GK"
+      "glyph": "GR"
     },
     "iacd": {
       "name": "IA-CreativeDesign",
@@ -116,8 +116,8 @@
       "glyph": "LAT"
     },
     "tmelec": {
-      "name": "Entreprise d’électricité",
-      "url": null,
+      "name": "TMELEC",
+      "url": "https://www.tm-elec.fr/",
       "context": "Projet client",
       "kicker": "IDENTITÉ ET PRÉSENCE NUMÉRIQUE",
       "desc": "J’ai organisé les prestations par besoin, de l’installation électrique au solaire. La charte relie le site vitrine et les publications sur les réseaux sociaux.",
@@ -141,11 +141,11 @@
         "Réseaux sociaux"
       ],
       "mark": "circuit",
-      "glyph": "02"
+      "glyph": "TM"
     },
     "studio341": {
       "name": "341STUDIO",
-      "url": null,
+      "url": "https://www.341studio.com/",
       "context": "Projet culturel propriétaire",
       "kicker": "MUSIQUE ET IMAGE",
       "desc": "Mon projet culturel autour de la musique et de l’image. J’y travaille l’identité graphique d’un univers sonore, de la pochette aux supports numériques.",
@@ -157,8 +157,8 @@
       "glyph": "341"
     },
     "polybats": {
-      "name": "Rénovation de façades",
-      "url": null,
+      "name": "Polybats",
+      "url": "https://www.polybats.com/",
       "context": "Projet client",
       "kicker": "LOGO & SITE · RÉNOVATION DE FAÇADES",
       "desc": "Création du logo et du site pour présenter les chantiers et les prestations de rénovation.",
@@ -167,11 +167,11 @@
         "Site web"
       ],
       "mark": "lens",
-      "glyph": "RF"
+      "glyph": "PB"
     },
     "alma": {
-      "name": "Prêt-à-porter",
-      "url": null,
+      "name": "ALMA",
+      "url": "https://www.tonycreativedesign.fr/graphikly/travaux/#alma",
       "context": "Projet client",
       "kicker": "CRÉATION DE LOGOTYPE",
       "desc": "Création du logotype d’une marque de vêtements et travail de lisibilité du lettrage.",
@@ -180,11 +180,11 @@
         "Identité visuelle"
       ],
       "mark": "lens",
-      "glyph": "PA"
+      "glyph": "AL"
     },
     "emna": {
-      "name": "Supports de marque",
-      "url": null,
+      "name": "EMNA",
+      "url": "https://emna.tpopsite.com/",
       "context": "Projet client",
       "kicker": "IDENTITÉ & SUPPORTS",
       "desc": "Déclinaison d’une identité graphique sur plusieurs supports de communication.",
@@ -193,11 +193,12 @@
         "Supports"
       ],
       "mark": "hex",
-      "glyph": "SM"
+      "glyph": "EM",
+      "status": "Boutique fermée"
     },
     "vnlab": {
       "name": "VN-LAB",
-      "url": null,
+      "url": "https://vn-lab.fr/",
       "context": "Projet propriétaire",
       "kicker": "LABORATOIRE DE DESIGN",
       "desc": "Laboratoire où j’expérimente des mises en page et des interactions avant de les appliquer à un projet.",
@@ -206,11 +207,12 @@
         "Direction artistique"
       ],
       "mark": "weave",
-      "glyph": "VN"
+      "glyph": "VN",
+      "status": "Site en maintenance"
     },
     "superofficiel": {
-      "name": "Communication numérique",
-      "url": null,
+      "name": "SuperOfficiel",
+      "url": "https://www.superofficiel.com/fr/2-accueil",
       "context": "Projet client",
       "kicker": "IDENTITÉ · SUPPORTS DIGITAUX",
       "desc": "Conception d’une identité visuelle et adaptation aux formats numériques.",
@@ -219,14 +221,14 @@
         "Digital"
       ],
       "mark": "hex",
-      "glyph": "CN"
+      "glyph": "SO"
     },
     "chroma": {
       "name": "Chroma Studio",
-      "url": null,
+      "url": "https://tonycreativedesign.github.io/ChromaStudio/",
       "context": "Projet propriétaire",
       "kicker": "APPLICATION · EXPLORATION D’INTERFACE",
-      "desc": "Prototype d’interface pour composer des palettes, comparer les teintes et tester leur équilibre.",
+      "desc": "J’ai conçu un éditeur qui extrait une palette à partir d’une image, permet d’ajuster les teintes et vérifie le contraste des couleurs avant l’export.",
       "tags": [
         "Application",
         "Design tool",
@@ -237,7 +239,7 @@
     },
     "moodpilot": {
       "name": "MoodPilot",
-      "url": null,
+      "url": "https://app.tonycreativedesign.fr/",
       "context": "Projet personnel",
       "kicker": "PROLONGEMENT DE MOODBASE",
       "desc": "À partir des références annotées, j’explore une seconde étape pour préparer une palette, des typographies et des axes de direction artistique.",
@@ -923,9 +925,9 @@
           "href": "#contact"
         },
         "ghost": {
-          "label": "Voir mon parcours",
-          "href": "#parcours",
-          "external": false
+          "label": "Visiter L’Atelier de Tony",
+          "href": "https://www.tonycreativedesign.fr/atelier/",
+          "external": true
         }
       },
       "blocks": [
@@ -1166,16 +1168,42 @@
     return `<svg viewBox="0 0 200 200" aria-hidden="true" focusable="false">${MARKS[key] || MARKS.orbit}</svg>`;
   }
 
+  // Les visuels du studio se superposent à une composition locale de secours.
+  const covers = {
+    moodbase: ['assets/mood.webp'],
+    tcd: ['assets/core.webp'],
+    graphikly: ['assets/atrium.webp'],
+    iacd: ['assets/iacd-mark.webp'],
+    atelier: ['assets/art-p001-detail-visage.webp'],
+    mlmassage: ['dossiers/ml-sauge.png','dossiers/ml-salon.webp'],
+    tmelec: ['assets/tm-large.webp','dossiers/tm.webp'],
+    alma: ['assets/gk-alma.webp']
+  };
+
+  function workVisual(id) {
+    const images = (covers[id] || []).map(src =>
+      `<img alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://www.tonycreativedesign.fr/${src}">`).join('');
+    const graphics = {
+      chroma: ['#311d72','#574cff','#a5baff','#fbebd9','#ffaf22','#fe5836','#a40439'],
+      moodpilot: ['#f7efdf','#b9ac95','#283831','#a0b0a1','#ef773e']
+    };
+    const bands = (graphics[id] || []).map(color => `<i style="--swatch:${color}"></i>`).join('');
+    const letters = images ? `<b>${esc(PROJECTS[id].glyph)}</b>` : '';
+    return `<div class="work-art art-${id}">${letters}${bands}${images}</div>`;
+  }
+
   function projectCard(id, variant, index) {
     const p = PROJECTS[id];
     if (!p) return '';
-    const isLink = Boolean(p.url);
+    const isLink = Boolean(p.url) && !p.status;
     const tag = isLink ? 'a' : 'article';
     const href = isLink ? ` href="${esc(p.url)}"${extAttrs(p.url)}` : '';
     const label = isLink ? ` aria-label="${esc(p.name)} — ${esc(p.kicker.toLowerCase())} (nouvelle fenêtre)"` : '';
     const action = isLink
       ? '<span class="pcard-arrow" aria-hidden="true">↗</span>'
-      : '<span class="pcard-nolink"></span>';
+      : p.status
+        ? `<a class="work-status" href="${esc(p.url)}"${extAttrs(p.url)} aria-label="${esc(p.name)} · ${esc(p.status)} (nouvelle fenêtre)">${esc(p.status)} <span aria-hidden="true">↗</span></a>`
+        : '<span class="pcard-nolink"></span>';
 
     return `
       <${tag} class="pcard pcard--${variant}${isLink ? '' : ' pcard--static'}"${href}${label} style="--i:${index}">
@@ -1184,8 +1212,7 @@
           <span class="pcard-context">${esc(p.context)}</span>
         </div>
         <div class="pcard-visual" aria-hidden="true">
-          ${markSvg(p.mark)}
-          <span class="pcard-glyph">${esc(p.glyph)}</span>
+          ${variant === 'services' ? markSvg(p.mark) + '<span class="pcard-glyph">' + esc(p.glyph) + '</span>' : workVisual(id)}
         </div>
         <div class="pcard-body">
           <span class="pcard-kicker">${esc(p.kicker)}</span>
@@ -1217,8 +1244,7 @@
           <span class="cfeat-context">${esc(p.context)}</span>
         </div>
         <div class="cfeat-visual" aria-hidden="true">
-          ${markSvg(p.mark)}
-          <span class="cfeat-glyph">${esc(p.glyph)}</span>
+          ${workVisual(id)}
         </div>
         <div class="cfeat-body">
           <span class="cfeat-kicker">${esc(p.kicker)}</span>
@@ -1278,8 +1304,7 @@
             </div>
             <aside class="feature-side">
               <div class="feature-visual" aria-hidden="true">
-                ${markSvg(p.mark)}
-                <span class="feature-visual-glyph">${esc(p.glyph || '')}</span>
+                ${b.project === 'moodbase' ? workVisual(b.project) : markSvg(p.mark) + '<span class="feature-visual-glyph">' + esc(p.glyph || '') + '</span>'}
               </div>
               <dl class="feature-facets">
                 ${b.facets.map(f => `<div class="feature-facet"><dt>${esc(f.k)}</dt><dd>${esc(f.v)}</dd></div>`).join('')}
@@ -1420,6 +1445,7 @@
                 </figcaption>
               </figure>`).join('')}
           </div>
+          <a class="note-link" href="https://www.tonycreativedesign.fr/atelier/galerie/" target="_blank" rel="noopener noreferrer">Voir toute la galerie <span aria-hidden="true">↗</span></a>
         </section>`;
     },
 
@@ -1491,7 +1517,7 @@
               <span class="btn-label">${esc(t.cta.primary.label)}</span><span class="btn-arrow" aria-hidden="true">↗</span>
             </a>
             <a class="btn btn-ghost" href="${esc(g.href)}"${g.external ? extAttrs(g.href) : ''} data-magnetic>
-              <span class="btn-label">${esc(g.label)}</span>
+              <span class="btn-label">${esc(g.label)}</span>${g.external ? '<span class="btn-arrow" aria-hidden="true">↗</span>' : ''}
             </a>
           </div>
         </div>
@@ -1602,6 +1628,11 @@
       if (stage) {
         stage.setAttribute('aria-labelledby', 'tab-' + t.slug);
         stage.innerHTML = renderStage(t);
+        stage.querySelectorAll('.work-art img').forEach(image => {
+          const unavailable = () => image.remove();
+          image.addEventListener('error', unavailable, {once:true});
+          if (image.complete && !image.naturalWidth) unavailable();
+        });
         stage.querySelectorAll('.art-frame img').forEach(image => {
           const unavailable = () => { image.hidden = true; image.parentElement.hidden = true; };
           image.addEventListener('error', unavailable, {once:true});

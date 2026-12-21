@@ -84,6 +84,17 @@
   <div class="hero-grid">
     <!-- PORTRAIT -->
     <div class="hero-photo-col">
+      <!-- Incrustation du fond bleu du studio. Le portrait RVB reste intact. -->
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="studio-key" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+            <feColorMatrix type="matrix" values="1 0 0 0 0
+                                                0 1 0 0 0
+                                                0 0 1 0 0
+                                                10 0 -10 1 0.53"/>
+          </filter>
+        </defs>
+      </svg>
       <div class="hero-photo">
         <svg class="hero-orbital hero-orbital--outer" viewBox="0 0 320 320" aria-hidden="true">
           <defs>
@@ -115,7 +126,7 @@
         <a class="hero-photo-frame" href="https://www.instagram.com/tony_creativedesign/"
            target="_blank" rel="noopener noreferrer"
            aria-label="Voir le profil Instagram de Tony Creative Design">
-          <img src="assets/cv/anthony.webp"
+          <img style="filter:url(#studio-key)" src="assets/cv/anthony.webp"
                alt="Portrait d’Anthony Pereira" width="320" height="320" loading="eager">
         </a>
       </div>
