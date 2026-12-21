@@ -1,13 +1,17 @@
-# Anthony Pereira — CV 2027
+# Anthony Pereira — CV interactif 2027
 
-CV statique conçu pour une lecture en entreprise. Les cinq domaines partagent les mêmes coordonnées, le même parcours et les mêmes formations. Chaque profil présente les compétences, les outils et une réalisation anonymisée. Le PDF de synthèse reprend les cinq domaines sur une page A4.
+Le CV reprend le moteur du site d’origine et les cinq territoires. Le sélecteur adapte le profil, les études de cas, l’ordre des compétences, les expériences mises en avant et les couleurs. Utiliser les flèches du clavier sur les onglets pour changer de profil.
 
-## Navigation
-
-Les liens directs sont conservés avec les fragments `#direction-creative`, `#ia-formation`, `#business`, `#atelier` et `#collaborations`. Les flèches du clavier changent le domaine lorsque le sélecteur a le focus. Sans JavaScript, les profils se lisent à la suite.
+| Fragment | Contenu |
+|---|---|
+| `#direction-creative` | Étude de cas MoodBase, marques, commandes et prototypes |
+| `#ia-formation` | Formation professionnelle, conseil et intégration de l’IA |
+| `#business` | Accompagnement sur douze mois, missions Graphikly et IACD |
+| `#atelier` | Travaux personnels, créations sur commande et galerie |
+| `#collaborations` | Conception de projets communs et création culturelle |
 
 ## Maintenance
 
-Ouvrir `index.html` ou lancer un serveur statique à la racine du dépôt. Le contenu, le style et la navigation sont respectivement dans `index.html`, `style.css` et `script.js`. Le site ne nécessite aucune compilation. Deux visuels de marque sont chargés depuis le domaine de Tony Creative Design. Un lettrage prend le relais quand ces images sont inaccessibles. Le portrait et les polices locales sont dans `assets/cv/`. Licences SIL OFL dans `assets/cv/LICENCES.txt`.
+Ouvrir `index.html` ou lancer un serveur statique à la racine du dépôt. Le projet fonctionne sans compilation. Le contenu partagé est dans `index.html`. Les fiches, les cinq profils et leurs interactions sont dans `script.js`. Les thèmes et les animations sont dans `style.css`, avec prise en charge de la réduction des animations.
 
-Mettre à jour le document `Anthony-Pereira-CV-2027.pdf` avec le parcours lors des révisions du CV. Vérifier la lisibilité mobile, le téléchargement et les liens de contact avant publication. Préserver les chemins existants dans `assets/signature-2027/` utilisés par les signatures Mail.
+Le portrait et les polices sont locaux dans `assets/cv/`. Licences SIL OFL dans `assets/cv/LICENCES.txt`. La galerie utilise les images publiques de l’Atelier. Conserver les chemins existants dans `assets/signature-2027/` utilisés par les signatures Mail et le CV. Le lien CV / PDF donne accès à la synthèse A4 `Anthony-Pereira-CV-2027.pdf`.
