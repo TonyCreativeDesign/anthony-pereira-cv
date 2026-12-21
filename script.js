@@ -1,90 +1,63 @@
-/* Le contenu reste lisible sans script. Les fragments historiques sont conservés. */
+// Les cinq profils restent accessibles en lecture continue sans JavaScript.
 (() => {
   'use strict';
+  const profiles = Array.from(document.querySelectorAll('article'));
+  const links = Array.from(document.querySelectorAll('.switch a'));
+  const nav = document.getElementById('territoire');
   const root = document.documentElement;
-  const tabs = [...document.querySelectorAll('.switch a')];
-  const profiles = [...document.querySelectorAll('main article')];
-  const perspective = document.getElementById('perspective');
-  const focusText = [
-    perspective.textContent,
-    'En logistique, une consigne imprécise se repère à ses conséquences. En formation, je demande à chaque participant de refaire le geste et de vérifier le résultat.',
-    'Mon expérience en entreprise m’a appris à travailler avec des priorités, des interlocuteurs et des délais qui évoluent en cours de projet.',
-    'Le dessin précède mon activité de graphiste. En 2024, j’ai donné un espace à cette pratique avec L’Atelier de Tony.',
-    'De l’industrie à la création indépendante, j’ai appris à faire circuler une idée entre les personnes qui la proposent, la réalisent et l’utilisent.'
-  ];
-  const printButton = document.querySelector('.print');
-  const competencies = document.querySelector('a[href="#expertise"]');
-  const theme = document.querySelector('meta[name="theme-color"]');
-  let current = 0;
-  function select(index) {
-    current = index;
-    const profile = profiles[index];
-    root.dataset.territory = profile.id;
-    profiles.forEach((p,i) => { p.hidden = i !== index; });
-    tabs.forEach((link,i) => {
-      if (i === index) link.setAttribute('aria-current','page');
-      else link.removeAttribute('aria-current');
+  let active = 0;
+
+  function show(index) {
+    active = index;
+    root.dataset.territory = profiles[index].id;
+    profiles.forEach((profile, n) => {
+      profile.hidden = n !== index;
+      if (n === index) links[n].setAttribute('aria-current', 'page');
+      else links[n].removeAttribute('aria-current');
     });
-    perspective.textContent = focusText[index];
-    competencies.hash = 'competences-' + (index + 1);
-    document.title = 'Anthony Pereira — ' + profile.getAttribute('aria-label') + ' · CV 2027';
-    theme.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+    document.title = 'Anthony Pereira — ' + links[index].textContent + ' · CV 2027';
   }
-  function navigate(initial) {
+
+  function route(initial = false) {
     const id = location.hash.slice(1);
     const index = profiles.findIndex(p => p.id === id);
-    const inner = /^(?:selection|competences)-([1-5])$/.exec(id);
+    const detail = /^(?:selection|competences)-([1-5])$/.exec(id);
     if (!id || index !== -1) {
-      select(Math.max(index,0));
-      scrollTo(0,0);
-      return;
-    }
-    const saved = history.state?.territory;
-    const wanted = inner ? Number(inner[1])-1 : (Number.isInteger(saved) && profiles[saved] ? saved : current);
-    if (initial || wanted !== current) select(wanted);
-    const target = document.getElementById(id === 'expertise' ? 'competences-' + (current+1) : id);
-    if (!target) return;
-    if (saved !== current) {
-      try { history.replaceState({territory:current},''); } catch { /* local preview */ }
-    }
-    target.scrollIntoView({block:'start'});
-  }
-  tabs.forEach((tab,i) => {
-    tab.addEventListener('keydown', e => {
-      const k=e.key;
-      if (!['ArrowLeft','ArrowRight','Home','End'].includes(k)) return;
-      e.preventDefault();
-      const next = k==='Home' ? 0 : k==='End' ? tabs.length-1 :
-        (i + (k==='ArrowLeft' ? -1 : 1) + tabs.length) % tabs.length;
-      tabs[next].focus();
-      tabs[next].click();
-    });
-  });
-  [...tabs,...document.querySelectorAll('.next')].forEach(tab => {
-    const i = profiles.findIndex(p => '#' + p.id === tab.hash);
-    tab.addEventListener('click', e => {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
-      e.preventDefault();
-      if (location.hash !== tab.hash) {
-        try { history.pushState({territory:i},'',tab.hash); }
-        catch { location.hash = tab.hash; return; }
+      show(Math.max(index, 0));
+      if (initial || !id) window.scrollTo(0, 0);
+      else if (nav.getBoundingClientRect().top < 0) nav.scrollIntoView();
+    } else {
+      const saved = history.state?.profile;
+      show(detail ? Number(detail[1])-1 : (Number.isInteger(saved) && profiles[saved] ? saved : active));
+      if (!detail) {
+        try { history.replaceState({profile:active}, ''); } catch { /* Aperçu local */ }
       }
-      navigate(false);
-      tabs[i].focus({preventScroll:true});
+      document.getElementById(id)?.scrollIntoView();
+    }
+  }
+
+  links.forEach((link, index) => {
+    link.addEventListener('click', event => {
+      if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (location.hash !== link.hash) {
+        try { history.pushState({profile:index}, '', link.hash); }
+        catch { location.hash = link.hash; }
+      }
+      show(index);
+      if (nav.getBoundingClientRect().top < 0) nav.scrollIntoView();
+    });
+    link.addEventListener('keydown', event => {
+      const key = event.key;
+      if (!['ArrowLeft','ArrowRight','Home','End'].includes(key)) return;
+      event.preventDefault();
+      const last = links.length - 1;
+      const next = key === 'Home' ? 0 : key === 'End' ? last :
+        (index + (key === 'ArrowLeft' ? -1 : 1) + links.length) % links.length;
+      links[next].focus();
+      links[next].click();
     });
   });
-  document.querySelectorAll('img[loading="lazy"]').forEach(img => {
-    const fallback = () => {
-      const art=img.parentElement;
-      art.dataset.caption=img.alt;
-      art.classList.add('missing');
-      img.hidden=true;
-    };
-    img.addEventListener('error',fallback,{once:true});
-    if (img.complete && !img.naturalWidth) fallback();
-  });
-  addEventListener('hashchange',() => navigate(false));
-  printButton.addEventListener('click',() => window.print());
-  printButton.hidden=false;
-  navigate(true);
+  window.addEventListener('hashchange', () => route());
+  route(true);
 })();
