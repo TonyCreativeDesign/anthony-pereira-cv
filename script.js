@@ -10,12 +10,14 @@
   function show(index) {
     active = index;
     root.dataset.territory = profiles[index].id;
+    document.querySelector('meta[name="theme-color"]').content =
+      ['#0b0b0b','#0b1b18','#1c1012','#f3eee3','#121321'][index];
     profiles.forEach((profile, n) => {
       profile.hidden = n !== index;
       if (n === index) links[n].setAttribute('aria-current', 'page');
       else links[n].removeAttribute('aria-current');
     });
-    document.title = 'Anthony Pereira — ' + links[index].textContent + ' · CV 2027';
+    document.title = 'Anthony Pereira — ' + profiles[index].getAttribute('aria-label') + ' · CV 2027';
   }
 
   function route(initial = false) {
@@ -57,6 +59,16 @@
       links[next].focus();
       links[next].click();
     });
+  });
+  document.querySelectorAll('img[loading="lazy"]').forEach(img => {
+    const fallback = () => {
+      const holder = img.parentElement;
+      holder.classList.add('alternate');
+      holder.dataset.label = holder.classList.contains('frame') ? 'L’Atelier de Tony' : 'Graphikly × IACD';
+      img.hidden = true;
+    };
+    img.addEventListener('error', fallback, {once:true});
+    if (img.complete && !img.naturalWidth) fallback();
   });
   window.addEventListener('hashchange', () => route());
   route(true);
